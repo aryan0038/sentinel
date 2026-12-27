@@ -1,12 +1,14 @@
-FROM python:3.12-slim
+FROM python:3.13-slim
 WORKDIR /srv
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+ENV PYTHONUNBUFFERED=1
+COPY requirements-api.txt .
+RUN pip install --no-cache-dir -r requirements-api.txt
 COPY src ./src
-COPY app ./app
+COPY backend ./backend
+COPY models ./models
 COPY reports ./reports
 COPY samples ./samples
-COPY .streamlit ./.streamlit
-COPY data/processed/replay.parquet ./data/processed/replay.parquet
-EXPOSE 8501
-CMD ["streamlit", "run", "app/app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+COPY app/rules ./app/rules
+COPY data/processed ./data/processed
+EXPOSE 8000
+CMD ["sh", "-c", "python -m uvicorn backend.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
