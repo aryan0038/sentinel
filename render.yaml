@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: sentinel-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-api.txt
+    startCommand: python -m uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: SENTINEL_ALLOWED_ORIGINS
+        sync: false   # set in the Render dashboard to your Vercel URL

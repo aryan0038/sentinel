@@ -1,0 +1,171 @@
+{
+  "n_train": 10963,
+  "n_val": 2742,
+  "n_test_normal": 4570,
+  "n_attack": 8086,
+  "train_vocab_size": 25,
+  "attack_events_in_vocab": 3044,
+  "attack_events_same_env": 3771,
+  "attack_events_cross_env": 4315,
+  "sigma_rules_supported": 20,
+  "sigma_rules_unsupported": 9,
+  "sigma_test_normal_alert_rate": 0.0,
+  "sigma_attack_event_recall": 0.0025970813752164233,
+  "auc": {
+    "all attacks": {
+      "Isolation Forest": {
+        "roc_auc": 0.9500299028333814,
+        "pr_auc": 0.947662451094919
+      },
+      "Autoencoder": {
+        "roc_auc": 0.9904960947711448,
+        "pr_auc": 0.9949755680034356
+      },
+      "Rarity-only control": {
+        "roc_auc": 0.8892697809272422,
+        "pr_auc": 0.9247890547410066
+      }
+    },
+    "same-environment attacks (clean test)": {
+      "Isolation Forest": {
+        "roc_auc": 0.9312090368335569,
+        "pr_auc": 0.8673601184118881
+      },
+      "Autoencoder": {
+        "roc_auc": 0.9811014844949972,
+        "pr_auc": 0.9771955867495491
+      },
+      "Rarity-only control": {
+        "roc_auc": 0.7902478432956335,
+        "pr_auc": 0.7395269775916045
+      }
+    },
+    "cross-environment attacks (confounded)": {
+      "Isolation Forest": {
+        "roc_auc": 0.9664779875808525,
+        "pr_auc": 0.9331248439096116
+      },
+      "Autoencoder": {
+        "roc_auc": 0.9987063092210522,
+        "pr_auc": 0.9987250174802961
+      },
+      "Rarity-only control": {
+        "roc_auc": 0.9758078404426065,
+        "pr_auc": 0.9627819907175724
+      }
+    },
+    "attacks using calls seen in normal": {
+      "Isolation Forest": {
+        "roc_auc": 0.9147062629213548,
+        "pr_auc": 0.8087950364961178
+      },
+      "Autoencoder": {
+        "roc_auc": 0.9762116241154533,
+        "pr_auc": 0.9689531957669919
+      },
+      "Rarity-only control": {
+        "roc_auc": 0.7259749063336564,
+        "pr_auc": 0.5624723345592195
+      }
+    },
+    "attacks using unseen calls": {
+      "Isolation Forest": {
+        "roc_auc": 0.9713557972983178,
+        "pr_auc": 0.9377561329622615
+      },
+      "Autoencoder": {
+        "roc_auc": 0.9991200393716848,
+        "pr_auc": 0.9991194937741636
+      },
+      "Rarity-only control": {
+        "roc_auc": 0.987855579868709,
+        "pr_auc": 0.9784591500097031
+      }
+    }
+  },
+  "operating_points": {
+    "1%": {
+      "budget": 0.01,
+      "if_recall_all": 0.06282463517190205,
+      "if_recall_same_env": 0.0015910898965791568,
+      "if_recall_cross_env": 0.11633835457705678,
+      "if_recall_seen_calls": 0.049277266754270695,
+      "if_recall_unseen_calls": 0.07100357001190004,
+      "if_val_calibrated_test_alert_rate": 0.010065645514223195,
+      "if_val_calibrated_recall_all": 0.06319564679693297,
+      "ae_recall_all": 0.9466979965372249,
+      "ae_recall_same_env": 0.8976398833200743,
+      "ae_recall_cross_env": 0.9895712630359212,
+      "ae_recall_seen_calls": 0.8807490144546649,
+      "ae_recall_unseen_calls": 0.986513288377628,
+      "ae_val_calibrated_test_alert_rate": 0.0,
+      "ae_val_calibrated_recall_all": 0.31857531535988126,
+      "rare_recall_all": 0.6235468711352956,
+      "rare_recall_same_env": 0.32272606735613896,
+      "rare_recall_cross_env": 0.8864426419466975,
+      "rare_recall_seen_calls": 0.0,
+      "rare_recall_unseen_calls": 1.0,
+      "rare_val_calibrated_test_alert_rate": 0.0,
+      "rare_val_calibrated_recall_all": 0.0
+    },
+    "5%": {
+      "budget": 0.05,
+      "if_recall_all": 0.5951026465495919,
+      "if_recall_same_env": 0.3460620525059666,
+      "if_recall_cross_env": 0.8127462340672074,
+      "if_recall_seen_calls": 0.1228646517739816,
+      "if_recall_unseen_calls": 0.8802062673542245,
+      "if_val_calibrated_test_alert_rate": 0.04288840262582057,
+      "if_val_calibrated_recall_all": 0.5655453870887954,
+      "ae_recall_all": 0.9768736087064062,
+      "ae_recall_same_env": 0.958631662688942,
+      "ae_recall_cross_env": 0.9928157589803013,
+      "ae_recall_seen_calls": 0.9385676741130092,
+      "ae_recall_unseen_calls": 1.0,
+      "ae_val_calibrated_test_alert_rate": 0.000437636761487965,
+      "ae_val_calibrated_recall_all": 0.4423695275785308,
+      "rare_recall_all": 0.6574325995547861,
+      "rare_recall_same_env": 0.3243171572527181,
+      "rare_recall_cross_env": 0.9485515643105447,
+      "rare_recall_seen_calls": 0.0900131406044678,
+      "rare_recall_unseen_calls": 1.0,
+      "rare_val_calibrated_test_alert_rate": 0.0,
+      "rare_val_calibrated_recall_all": 0.0
+    }
+  },
+  "sigma_false_alarms_by_rule": {},
+  "explain_summary": [
+    {
+      "method": "AE + KernelSHAP",
+      "events": 214,
+      "techniques": 17,
+      "hit_rate": 0.5841121495327103,
+      "random_hit_rate": 0.35917366194517336,
+      "prec3": 0.22274143302180685
+    },
+    {
+      "method": "AE + reconstruction error",
+      "events": 214,
+      "techniques": 17,
+      "hit_rate": 0.6588785046728972,
+      "random_hit_rate": 0.35917366194517336,
+      "prec3": 0.3115264797507788
+    },
+    {
+      "method": "IF + SHAP",
+      "events": 164,
+      "techniques": 14,
+      "hit_rate": 0.7195121951219512,
+      "random_hit_rate": 0.3640480862936708,
+      "prec3": 0.3211382113821138
+    },
+    {
+      "method": "IF + z-score baseline",
+      "events": 164,
+      "techniques": 14,
+      "hit_rate": 0.774390243902439,
+      "random_hit_rate": 0.3640480862936708,
+      "prec3": 0.39837398373983735
+    }
+  ]
+}

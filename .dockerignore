@@ -1,0 +1,4 @@
+data/raw
+data/interim
+models
+__pycache__
